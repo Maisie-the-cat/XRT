@@ -137,7 +137,7 @@ int test_filter_session_create_destroy_create()
     XmaFilterProperties filter_props;
     XmaFilterSession *sess1, *sess2, *sess3, *sess4, *sess5;
     int32_t rc1 = 0;
-	int rc = 0;
+    int rc = 0;
     
     g_xma_singleton->hwcfg = hw_cfg;
 
@@ -229,14 +229,14 @@ int main()
     hw_if.configure = check_xmaapi_hw_configure;
     hw_if.probe = check_xmaapi_probe;
 
-	std::string kernel_name("bogus name");
-	hw_hal.dev_handle = (void*)"bogus 0";
-	kernel_name.copy(hw_hal.kernels[0].name, 20);
-	hw_hal.kernels[0].base_address = 0x7000000000000000;
-	hw_hal.kernels[0].ddr_bank = 0;
-	kernel_name.copy(hw_hal.kernels[1].name, 20);
-	hw_hal.kernels[1].base_address = 0x8000000000000000;
-	hw_hal.kernels[1].ddr_bank = 0;
+    std::string kernel_name("bogus name");
+    hw_hal.dev_handle = (void*)"bogus 0";
+    kernel_name.copy(hw_hal.kernels[0].name, 20);
+    hw_hal.kernels[0].base_address = 0x7000000000000000;
+    hw_hal.kernels[0].ddr_bank = 0;
+    kernel_name.copy(hw_hal.kernels[1].name, 20);
+    hw_hal.kernels[1].base_address = 0x8000000000000000;
+    hw_hal.kernels[1].ddr_bank = 0;
 
 	
     hw_cfg.num_devices = 10;
@@ -267,35 +267,35 @@ int main()
     if (rc != 0) {
       number_failed++;
     }
-	tst_teardown_check();
+    tst_teardown_check();
     tst_setup();
     rc = neg_test_filter_session_create();
     if (rc != 0) {
       number_failed++;
     }
-	tst_teardown_check();
+    tst_teardown_check();
     tst_setup();
     rc = test_filter_session_create_destroy_create();
     if (rc != 0) {
       number_failed++;
     }
-	tst_teardown_check();
+    tst_teardown_check();
     tst_setup();
     rc = test_filter_session_send();
     if (rc != 0) {
       number_failed++;
     }
-	tst_teardown_check();
+    tst_teardown_check();
 
     tst_setup();
     rc = test_filter_session_recv();
     if (rc != 0) {
       number_failed++;
     }
-	tst_teardown_check();
+    tst_teardown_check();
 
 	
-   if (number_failed == 0) {
+    if (number_failed == 0) {
      printf("XMA check_xmafilter test completed successfully\n");
      return EXIT_SUCCESS;
     } else {

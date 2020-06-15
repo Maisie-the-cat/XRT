@@ -6,8 +6,8 @@ DSA := $(XPFM_FILE_PATH)
 KERNEL_SRC := kernel.cl
 
 # targets
-XO1 := swizzle.xo
-XCLBIN := swizzle.xclbin
+XO1 := kernel.$(MODE).xo
+XCLBIN := kernel.$(MODE).xclbin
 XOS := $(XO1)
 
 # flags
@@ -21,7 +21,7 @@ VPP_LFLAGS := $(VPP_COMMON_FLAGS) -l
 xclbin:  $(XCLBIN)
 
 clean:
-	-$(RM) $(XCLBIN) $(XOS)
+	/bin/rm -rf $(XCLBIN) $(XOS) _x
 
 # kernel rules
 $(XO1): $(KERNEL_SRC)

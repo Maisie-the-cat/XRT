@@ -21,6 +21,7 @@
 #include <cstring>
 #include <ctime>
 #include <chrono>
+#include <numeric>
 
 #include "experimental/xrt_device.h"
 #include "experimental/xrt_kernel.h"
@@ -198,7 +199,7 @@ run(int argc, char** argv)
 
   auto device = xrt::device{device_index};
   auto uuid = device.load_xclbin(xclbin_fnm);
-  auto aes = xrt::kernel{device, uuid, "fa_aes_xts2_rtl_enc"};
+  auto aes = xrt::kernel{device, uuid, "fa_aes_xts2_rtl_dec"};
 
   run(device, aes);
 

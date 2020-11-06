@@ -1185,7 +1185,7 @@ static int xmc_get_data(struct platform_device *pdev, enum xcl_group_kind kind,
 	return 0;
 }
 
-uint64_t xmc_get_power(struct platform_device *pdev, enum sensor_val_kind kind)
+static uint64_t xmc_get_power(struct platform_device *pdev, enum sensor_val_kind kind)
 {
 	u32 v_pex, v_aux, v_3v3, c_pex, c_aux, c_3v3;
 	u64 val = 0;
@@ -3893,7 +3893,7 @@ failed:
 	return err;
 }
 
-struct xocl_drv_private	xmc_priv = {
+static struct xocl_drv_private	xmc_priv = {
 	.ops = &xmc_ops,
 #if PF == MGMTPF
 	.fops = &xmc_fops,
@@ -3901,7 +3901,7 @@ struct xocl_drv_private	xmc_priv = {
 	.dev = -1,
 };
 
-struct platform_device_id xmc_id_table[] = {
+static struct platform_device_id xmc_id_table[] = {
 	{ XOCL_DEVNAME(XOCL_XMC), (kernel_ulong_t)&xmc_priv },
 	{ },
 };

@@ -134,8 +134,9 @@ struct job_type
     ++runs;
     if (!r) {
       running = true;
-      r = k(a, b, ELEMENTS);
+      r = xrt::run(k);
       r.add_callback(ERT_CMD_STATE_COMPLETED, kernel_done, this);
+      r(a, b, ELEMENTS);
     }
     else if (!stop)
       r.start();

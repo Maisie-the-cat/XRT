@@ -58,13 +58,14 @@ _command_word_xbutil_completion()
 # The main function populating the COMPREPLY
 _xbutil_completion()
 {
+  commonSubCommands="--verbose --batch --force --help -h --version"
   # COMP_CWORD is the current index of the cursor in the command line
   # 0 is the first argument (xbutil), 1 is the desired command for xbutil,
   # 2 is an option for the command, etc.
   case ${COMP_CWORD} in
     # Case for command after xbutil
     1)
-      commandWordOptions="program validate examine configure reset"
+      commandWordOptions="program validate examine configure reset ${commonSubCommands}"
       _command_word_xbutil_completion "${commandWordOptions}"
       ;;
     # Case for options after the above command is entered
@@ -72,7 +73,7 @@ _xbutil_completion()
       # Command word is used to specify further options as the command expands
       commandWord=${COMP_WORDS[1]}
       # Options that appear for all commands
-      commonSubCommands="--verbose --batch --force --help -h --version --device -d"
+      commonSubCommands="${commonSubCommands} --device -d"
       # Once a command is identified the options will always be the same
       case ${commandWord} in
         "program")
@@ -103,6 +104,6 @@ _xbutil_completion()
   esac
 }
 
-complete -F _xbutil_completion xbutil
+complete -o nosort -F _xbutil_completion xbutil
 
 # ex: filetype=sh

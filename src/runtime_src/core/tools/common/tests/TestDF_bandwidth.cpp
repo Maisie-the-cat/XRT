@@ -25,9 +25,10 @@ static constexpr size_t word_count = buffer_size/4;
 // ----- C L A S S   M E T H O D S -------------------------------------------
 TestDF_bandwidth::TestDF_bandwidth()
   : TestRunner("df-bw", 
-                "Run bandwidth test on data fabric")
+                "Run bandwidth test on data fabric",
+                "validate.xclbin")
                 {
-                  m_dpu_name = "df_bw_dpu.txt";
+                  m_dpu_name = "df_bw.txt";
                 }
 
 namespace {
@@ -79,13 +80,10 @@ TestDF_bandwidth::run(std::shared_ptr<xrt_core::device> dev)
 {
   boost::property_tree::ptree ptree = get_test_header();
 
-  auto device_name = xrt_core::device_query_default<xrt_core::query::rom_vbnv>(dev, "");
-  if (device_name.find("RyzenAI-Strix") != std::string::npos) {
-    ptree.put("xclbin", "validate_stx.xclbin");
-  }
-  else if (device_name.find("RyzenAI-Phoenix") != std::string::npos) {
-    ptree.put("xclbin", "validate_phx.xclbin");
-  }
+  auto device_id = xrt_core::query::pcie_device::to_string(xrt_core::device_query<xrt_core::query::pcie_device>(dev));
+  std::filesystem::path xpath{device_id};
+  xpath /= m_xclbin;
+  ptree.put("xclbin", xpath.string());
 
   auto xclbin_path = findXclbinPath(dev, ptree);
   if (!std::filesystem::exists(xclbin_path)) {

@@ -22,7 +22,7 @@ static constexpr int itr_count = 10000;
 // ----- C L A S S   M E T H O D S -------------------------------------------
 TestTCTOneColumn::TestTCTOneColumn()
   : TestRunner("tct-one-col", 
-                "Measure average TCT processing time",
+                "Measure average TCT processing time for one column",
                 "validate.xclbin")
                 {
                   m_dpu_name = "tct_1col.txt";

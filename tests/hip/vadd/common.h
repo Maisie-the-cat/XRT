@@ -73,7 +73,7 @@ public:
     reset();
   }
   long long
-  stop() {
+  stop() const {
     std::chrono::high_resolution_clock::time_point timeEnd = std::chrono::high_resolution_clock::now();
     return std::chrono::duration_cast<std::chrono::microseconds>(timeEnd - mTimeStart).count();
   }
